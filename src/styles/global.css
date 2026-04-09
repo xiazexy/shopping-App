@@ -1224,6 +1224,260 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
   gap: 8px;
 }
 
+/* ── iOS Notification Shade ──────────────────────────────────── */
+.ios-shade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+}
+
+/* Simulated wallpaper — soft light gradient */
+.ios-wallpaper {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #E8EDF5 0%, #D6E4EC 30%, #E2EDE8 65%, #EAE8F0 100%);
+}
+
+/* Frosted glass panel — more transparent to let wallpaper bleed through */
+.ios-frost {
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 246, 248, 0.55);
+  backdrop-filter: blur(32px) saturate(1.8) brightness(1.05);
+  -webkit-backdrop-filter: blur(32px) saturate(1.8) brightness(1.05);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Status bar */
+.ios-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 4px;
+  flex-shrink: 0;
+}
+.ios-time {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: -0.3px;
+}
+.ios-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1A1A1A;
+}
+.ios-battery {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.ios-battery-fill {
+  width: 22px;
+  height: 11px;
+  border: 1.5px solid #1A1A1A;
+  border-radius: 2.5px;
+  position: relative;
+  background: linear-gradient(90deg, #34C759 75%, transparent 75%);
+}
+.ios-battery-nub {
+  width: 2px;
+  height: 5px;
+  background: #1A1A1A;
+  border-radius: 0 1px 1px 0;
+}
+
+/* Drag handle */
+.ios-drag-handle {
+  width: 36px;
+  height: 4px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 2px;
+  margin: 4px auto 10px;
+  flex-shrink: 0;
+}
+
+/* "Notifications" header row */
+.ios-notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 10px;
+  flex-shrink: 0;
+}
+.ios-notif-header-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: -0.4px;
+}
+.ios-notif-clear {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  background: rgba(0,0,0,0.07);
+  border: none;
+  border-radius: 12px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+/* Scrollable notification list */
+.ios-notif-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 14px 24px;
+}
+
+/* App group label */
+.ios-notif-group-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.4);
+  margin: 4px 4px 6px;
+}
+
+/* Notification card */
+.ios-notif-card {
+  background: rgba(255,255,255,0.72);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07), 0 0 0 0.5px rgba(255,255,255,0.6);
+  margin-bottom: 6px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ios-notif-card-expanded { padding-bottom: 0; overflow: hidden; }
+
+/* Card top row */
+.ios-notif-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ios-notif-app-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #006B54;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.2px;
+}
+.ios-notif-app-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.55);
+  flex: 1;
+}
+.ios-notif-ts {
+  font-size: 11px;
+  color: rgba(0,0,0,0.4);
+}
+.ios-notif-x {
+  font-size: 16px;
+  color: rgba(0,0,0,0.3);
+  background: none;
+  border: none;
+  padding: 0 0 0 4px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Notification body */
+.ios-notif-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1A1A1A;
+  line-height: 1.3;
+}
+.ios-notif-sub {
+  font-size: 13px;
+  color: rgba(0,0,0,0.55);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Recipe chip inside expanded card */
+.ios-recipe-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-top: 10px;
+}
+.ios-recipe-chip-name { font-size: 13px; font-weight: 600; color: #1A1A1A; }
+.ios-recipe-chip-meta { font-size: 11px; color: rgba(0,0,0,0.45); margin-top: 2px; }
+
+/* Divider between content and actions */
+.ios-action-divider {
+  height: 1px;
+  background: rgba(0,0,0,0.1);
+  margin: 12px -14px 0;
+}
+
+/* Action buttons */
+.ios-actions { display: flex; flex-direction: column; }
+.ios-action-primary {
+  width: 100%;
+  padding: 13px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #006B54;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  cursor: pointer;
+  text-align: center;
+}
+.ios-action-row {
+  display: flex;
+  align-items: stretch;
+}
+.ios-action-secondary {
+  flex: 1;
+  padding: 13px 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(0,0,0,0.55);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+.ios-action-sep {
+  width: 1px;
+  background: rgba(0,0,0,0.1);
+  align-self: stretch;
+}
+
+/* Context note */
+.ios-context-note {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 12px;
+  font-size: 11.5px;
+  color: rgba(0,0,0,0.5);
+  line-height: 1.4;
+}
+
 /* ── Bag Screen ─────────────────────────────────────────────── */
 .bag-screen {
   display: flex;

@@ -9,6 +9,7 @@ import RecipeDetailScreen from './components/RecipeDetailScreen'
 import SmartCartScreen from './components/SmartCartScreen'
 import RewardScreen from './components/RewardScreen'
 import BagScreen from './components/BagScreen'
+import NotificationDemoScreen from './components/NotificationDemoScreen'
 import Toast from './components/Toast'
 
 export default function App() {
@@ -44,6 +45,7 @@ export default function App() {
     if (to === 'smart-cart')   { setSmartCartRecipe(payload); setScreen('smart-cart') }
     if (to === 'reward')       { setScreen('reward') }
     if (to === 'sparks-home')  { setScreen('sparks-home') }
+    if (to === 'notify')       { setScreen('notify') }
     setTab('sparks')
   }
 
@@ -92,9 +94,16 @@ export default function App() {
             onDone={() => navigate('sparks-home')}
           />
         )
+      case 'notify':
+        return (
+          <NotificationDemoScreen
+            onBack={() => navigate('sparks-home')}
+            onViewRecipe={() => navigate('recipe-list')}
+          />
+        )
       default:
         return (
-          <SparksScreen onOpenPantry={() => navigate('pantry')} />
+          <SparksScreen onOpenPantry={() => navigate('pantry')} onOpenNotify={() => navigate('notify')} />
         )
     }
   }

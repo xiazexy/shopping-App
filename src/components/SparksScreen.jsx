@@ -3,7 +3,7 @@ import lemonImg from '../../image/lemon.jpg'
 import juiceImg from '../../image/juice.png'
 import fruitImg from '../../image/fruit.jpg'
 
-export default function SparksScreen({ onOpenPantry }) {
+export default function SparksScreen({ onOpenPantry, onOpenNotify }) {
   const urgentCount = PANTRY_ITEMS.filter(i => i.zone === 'red' && i.status !== 'used').length
   const totalCount  = PANTRY_ITEMS.filter(i => i.status !== 'used').length
 
@@ -72,6 +72,56 @@ export default function SparksScreen({ onOpenPantry }) {
           <div className="sparks-offer-text">
             3 for 2 on selected M&S Soft Drinks & Juices
           </div>
+        </div>
+      </div>
+
+      {/* Smart Notifications feature card */}
+      <div
+        role="button" tabIndex={0}
+        onClick={onOpenNotify}
+        onKeyDown={e => e.key === 'Enter' && onOpenNotify()}
+        style={{
+          margin: '12px 16px 0',
+          background: '#fff',
+          borderRadius: 14,
+          boxShadow: '0 1px 6px rgba(0,0,0,0.07)',
+          overflow: 'hidden',
+          cursor: 'pointer',
+        }}>
+        {/* Card header */}
+        <div style={{
+          background: 'linear-gradient(120deg, #1A1A2E 0%, #16213E 100%)',
+          padding: '14px 16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#fff', letterSpacing: -0.1 }}>
+              Smart Notifications
+            </div>
+            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', marginTop: 2 }}>
+              Timely reminders for fresh food
+            </div>
+          </div>
+          <div style={{
+            width: 36, height: 36, borderRadius: 8,
+            background: 'rgba(255,255,255,0.12)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 18,
+          }}>🔔</div>
+        </div>
+        {/* Card footer */}
+        <div style={{
+          padding: '10px 16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          fontSize: 12,
+          color: '#555',
+        }}>
+          <span>See how reminders reduce food waste</span>
+          <span style={{ color: '#006B54', fontWeight: 600 }}>Preview →</span>
         </div>
       </div>
 
